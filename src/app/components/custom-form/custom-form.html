@@ -1,0 +1,42 @@
+<div class="card">
+  <h3>Configuracion de Acceso al Servidor</h3>
+
+  <div class="form-group">
+    <label>Usuario de Base de datos:</label>
+    <input [(ngModel)]="nuevoUsuario" placeholder="ej: admin_prod" />
+  </div>
+  <div class="form-group">
+    <label>Contraseña:</label>
+    <input [(ngModel)]="nuevaPassword" type="password" placeholder="Minimo 6 caracteres" />
+  </div>
+  <div class="form-group">
+    <label>Puerto: {{ puertoPersonalizado }}</label>
+    <input
+      [(ngModel)]="puertoPersonalizado"
+      placeholder="ej: 3306"
+      type="range"
+      min="1000"
+      max="9999"
+    />
+  </div>
+  <hr />
+  <div class="preview-box">
+    <h4>Vista previa de la conexion:</h4>
+    <code>
+      mysql -u <strong>{{ nuevoUsuario || '???' }}</strong> -p **** --port
+      {{ puertoPersonalizado }} --host {{ hostPersonalizado || 'localhost' }}
+    </code>
+  </div>
+
+  <button
+    class="btn-primary"
+    (click)="aplicarConfiguracion()"
+    [disabled]="!formularioValido"
+    [class.btn-disabled]="!formularioValido"
+  >
+    Aplicar Configuracion
+  </button>
+  <p [style.color]="formularioValido ? 'green' : 'red'">
+    {{ formularioValido ? 'Configuración válida' : 'Por favor, complete los campos correctamente' }}
+  </p>
+</div>

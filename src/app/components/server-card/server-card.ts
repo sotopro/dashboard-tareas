@@ -23,4 +23,8 @@ export class ServerCard {
       ? 'https://img.icons8.com/fluency/48/ok.png'
       : 'https://img.icons8.com/fluency/48/cancel.png',
   );
+
+  toggleServerStatus() {
+    this.isServerActive.update((value) => !value);
+  }
 }

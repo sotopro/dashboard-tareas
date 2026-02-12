@@ -1,11 +1,14 @@
 import { CommonModule } from '@angular/common';
 import { Component, computed, signal } from '@angular/core';
+import { ConectionStateCard } from './components/conection-state-card/conection-state-card';
+import { CustomForm } from './components/custom-form/custom-form';
 import { Header } from './components/header/header';
 import { ServerCard } from './components/server-card/server-card';
+import { TableServices } from './components/table-services/table-services';
 
 @Component({
   selector: 'app-root',
-  imports: [CommonModule, Header, ServerCard],
+  imports: [CommonModule, Header, ServerCard, CustomForm, ConectionStateCard, TableServices],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })

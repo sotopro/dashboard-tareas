@@ -3,7 +3,7 @@
   <p>IP Address: {{ serverIP() }}:{{ serverPort() }}</p>
   <img [src]="iconState()" alt="Server Status Icon" />
   <p [style.color]="colorState()">Status: {{ messageState() }}</p>
-  <button [disabled]="isServerActive()">
+  <button (click)="toggleServerStatus()">
     {{ isServerActive() ? 'Deactivate' : 'Activate' }}
   </button>
 </div>
