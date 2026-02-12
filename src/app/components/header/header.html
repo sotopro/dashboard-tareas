@@ -1,0 +1,44 @@
+<nav class="navbar">
+  <div class="navbar-brand">
+    <div class="logo">⚾️</div>
+    <span class="company-name">{{ companyName() }}</span>
+  </div>
+
+  <div class="navbar-menu" [class.active]="isMenuOpen()">
+    <a href="#" class="nav-item">
+      <span class="nav-icon"> 🏠 </span>
+      <span class="nav-text">Dashboard</span>
+    </a>
+    <a href="#" class="nav-item">
+      <span class="nav-icon"> 🔔 </span>
+      <span class="nav-text">Notificaciones</span>
+    </a>
+    <a href="#" class="nav-item">
+      <span class="nav-icon"> 👤 </span>
+      <span class="nav-text">Perfil</span>
+    </a>
+  </div>
+  <div class="navbar-user">
+    <button class="btn-primary" (click)="showNotification()">
+      <span class="nav-icon"> 🔔 </span>
+      @if (notifications() > 0) {
+        <span class="badge">{{ notifications() }}</span>
+      }
+    </button>
+
+    <div class="user-info">
+      <div class="user-avatar">👤</div>
+      <div class="user-details">
+        <span class="user-name">{{ user() }}</span>
+        <span class="user-role">{{ role() }}</span>
+      </div>
+    </div>
+    <button class="btn-logout" (click)="signOut()">
+      <span class="nav-icon"> 🔒 </span>
+      <span class="nav-text">Cerrar Sesión</span>
+    </button>
+  </div>
+  <button class="menu-toggle" (click)="toggleMenu()">
+    {{ isMenuOpen() ? '✖️' : '☰' }}
+  </button>
+</nav>

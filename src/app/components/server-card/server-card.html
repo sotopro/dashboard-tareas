@@ -1,0 +1,9 @@
+<div class="card">
+  <h2>{{ serverName() }}</h2>
+  <p>IP Address: {{ serverIP() }}:{{ serverPort() }}</p>
+  <img [src]="iconState()" alt="Server Status Icon" />
+  <p [style.color]="colorState()">Status: {{ messageState() }}</p>
+  <button [disabled]="isServerActive()">
+    {{ isServerActive() ? 'Deactivate' : 'Activate' }}
+  </button>
+</div>
